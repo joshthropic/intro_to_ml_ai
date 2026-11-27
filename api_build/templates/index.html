@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMS Spam Checker</title>
+  <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10/dist/htmx.min.js"
+    integrity="sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+    crossorigin="anonymous"></script>
+  <style>
+    body { font-family: system-ui; max-width: 32rem;
+           margin: 2rem auto; padding: 0 1rem; }
+    textarea { width: 100%; box-sizing: border-box;
+               padding: .75rem; font: inherit; }
+    button { margin-top: .75rem; padding: .6rem 1.2rem; }
+  </style>
+</head>
+<body>
+  <h1>SMS Spam Checker</h1>
+  <p>Practice model only. Don't rely on its results.</p>
+
+  <form hx-post="/predict"
+        hx-target="#result"
+        hx-swap="innerHTML">
+    <label for="text">Message</label>
+    <textarea id="text" name="text" rows="5"
+              maxlength="1000" required></textarea>
+    <button type="submit">Check message</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+</body>
+</html>

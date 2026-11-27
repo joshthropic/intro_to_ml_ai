@@ -1,0 +1,6 @@
+{% if error %}
+  <p>{{ error }}</p>
+{% else %}
+  <h2>{{ "Likely spam" if label == "spam" else "Likely not spam" }}</h2>
+  <p>Model spam score: {{ "%.1f"|format(spam_probability * 100) }}%</p>
+{% endif %}
